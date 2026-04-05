@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vegetables</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        .navbar {
+            background-color: #149514;
+            overflow: hidden;
+        }
+        .navbar a {
+            float: left;
+            display: block;
+            color: white;
+            text-align: center;
+            padding: 14px 20px;
+            text-decoration: none;
+        }
+        .navbar a:hover {
+            background-color: #ddd;
+            color: rgb(33, 40, 35);
+        }
+        .container {
+            width: 90%;
+            margin: 30px auto;
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        .header h2 {
+            color: #333;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .product-card {
+            background-color: #ffffff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(14, 155, 40, 0.1);
+        }
+        .product-card img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        .product-card h4 {
+            margin: 10px 0;
+            font-size: 18px;
+            color: #333;
+        }
+        .product-card p {
+            margin: 5px 0;
+            color: #666;
+        }
+        .product-card .price {
+            font-size: 16px;
+            font-weight: bold;
+            color: #28a745;
+            margin-top: 10px;
+        }
+        .product-card .add-to-cart {
+            background-color: #28a745;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+        .product-card .add-to-cart:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <div class="navbar">
+        <a href="{{ url_for('customer_dashboard') }}">Home</a>
+        <a href="{{ url_for('fruits') }}">Fruits</a>
+        <a href="{{ url_for('cart') }}">Cart</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+
+    <!-- Vegetables Page Content -->
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h2>Vegetables</h2>
+        </div>
+
+        <!-- Product List -->
+        <div class="product-list">
+            <h3>Available Vegetables</h3>
+            {% if products %}
+            <div class="product-grid">
+                {% for product in products %}
+                <div class="product-card">
+                    <img src="{{ url_for('static', filename=product.image_path.split('/')[-1]) }}" alt="{{ product.name }}">
+                    <h4>{{ product.name }}</h4>
+                    <p>Category: {{ product.category }}</p>
+                    <p>{{ product.description }}</p>
+                    <p class="price">₹{{ product.price }}</p>
+                    <a href="{{ url_for('add_to_cart', product_id=product['_id']) }}" class="btn">Add to Cart</a>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="no-products">No vegetables available at the moment.</div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 90%;
+            margin: 30px auto;
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        .header h2 {
+            color: #333;
+        }
+        .header .actions button {
+            background-color: #28a745;
+            color: white;
+            font-size: 14px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+        .header .actions button:hover {
+            background-color: #218838;
+        }
+        .farmer-details {
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+        .farmer-details h3 {
+            margin-bottom: 10px;
+            color: #555;
+        }
+        .farmer-details p {
+            margin: 5px 0;
+            color: #666;
+        }
+        .product-list h3 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .product-card {
+            background-color: #ffffff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .product-card img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        .product-card h4 {
+            margin: 10px 0;
+            font-size: 18px;
+            color: #333;
+        }
+        .product-card p {
+            margin: 5px 0;
+            color: #666;
+        }
+        .product-card .price {
+            font-size: 16px;
+            font-weight: bold;
+            color: #28a745;
+            margin-top: 10px;
+        }
+        .no-products {
+            text-align: center;
+            color: #999;
+            font-size: 16px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h2>Farmer Dashboard</h2>
+            <div class="actions">
+                <button onclick="location.href='/add_product'">Add New Product</button>
+                <button onclick="location.href='/logout'">Logout</button>
+            </div>
+        </div>
+
+        <!-- Farmer Details -->
+        <div class="farmer-details">
+            <h3>Farmer Details</h3>
+            <p><strong>Name:</strong> {{ farmer.name }}</p>
+            <p><strong>Username:</strong> {{ farmer.username }}</p>
+            <p><strong>Total Products:</strong> {{ products|length }}</p>
+        </div>
+
+        <!-- Product List -->
+        <div class="product-list">
+            <h3>Your Products</h3>
+            {% if products %}
+            <div class="product-grid">
+                {% for product in products %}
+                <div class="product-card">
+                    <img src="{{ url_for('static', filename=product.image_path.split('/')[-1]) }}" alt="{{ product.name }}">
+                    <h4>{{ product.name }}</h4>
+                    <p>Category: {{ product.category }}</p>
+                    <p>{{ product.description }}</p>
+                    <p class="price">₹{{ product.price }}</p>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="no-products">You have not added any products yet.</div>
+            {% endif %}
+        </div>
+        
+    </div>
+</body>
+</html>

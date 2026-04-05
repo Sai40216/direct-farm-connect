@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2>Admin Dashboard</h2>
+    <h3>Customers Pending Approval</h3>
+    <ul>
+        {% for customer in customers %}
+            <li>{{ customer.name }} - <a href="{{ url_for('approve_user_route', user_id=customer._id) }}">Approve</a></li>
+        {% endfor %}
+    </ul>
+    <h3>Sellers Pending Approval</h3>
+    <ul>
+        {% for seller in sellers %}
+            <li>{{ seller.name }} - <a href="{{ url_for('approve_user_route', user_id=seller._id) }}">Approve</a></li>
+        {% endfor %}
+    </ul>
+{% endblock %}
